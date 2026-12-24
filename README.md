@@ -13,3 +13,6 @@ Notes: change prices only in Supabase table `products` (also in `index.html` lis
 4. Open `config.js`, put in your Project URL and the **publishable** key (Settings > API Keys; older projects: the anon key). Never put the secret/service_role key here.
 5. Upload to GitHub keeping the folders. Admin page: `yourdomain.com/admin.html`.
 6. Category pictures: unzip the 6 pictures into `assets/cat/`, or change them any time in Admin > Category pictures.
+
+## Update 2 (product tiles, flavours, contact numbers, hero)
+Run `supabase/update2.sql` in the Supabase SQL Editor, then upload all files. In Admin you can now set flavours per product (and mark single flavours sold out), change phone/WhatsApp/email under "Contact numbers", and change the hero picture or video under "Hero".
