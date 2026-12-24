@@ -13,6 +13,12 @@ nav{display:flex;align-items:center;justify-content:space-between;height:84px;ga
 .logo{font-family:"Baloo 2","Nunito",system-ui,sans-serif;font-size:22px;font-weight:800;background:linear-gradient(90deg,var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
 nav .l{display:flex;gap:22px}nav a{color:#dfe3ff;text-decoration:none;font-size:14px}
 .lg{height:68px;width:auto;display:block}.lg.ft{height:84px}
+.t{overflow:hidden}.t img{width:100%;height:100%;object-fit:cover;display:block}
+.cat{cursor:pointer}.cat .t{height:110px}.c.so{opacity:.65}.btn[disabled]{background:#9aa;cursor:not-allowed}
+#flt{margin:-8px 0 14px;font-size:14px}#flt a{color:var(--pink);font-weight:700}
+.of{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:10px}
+.ot{display:block;border-radius:16px;color:#fff;padding:22px;text-decoration:none;background:linear-gradient(120deg,var(--navy2),var(--pink));background-size:cover;background-position:center}
+.ot b{background:var(--cyan);color:var(--navy);border-radius:99px;padding:3px 10px;font-size:12px}.ot h3{margin:10px 0 4px;font-size:20px}.ot p{margin:0;opacity:.9;font-size:14px}
 .cartb{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;position:relative}
 .cartb b{position:absolute;top:-6px;right:-8px;background:var(--pink);font-size:11px;border-radius:9px;padding:1px 6px}
 .hero{background:linear-gradient(90deg,rgba(10,14,58,.88) 0%,rgba(10,14,58,.55) 42%,rgba(10,14,58,0) 70%),url(assets/hero.jpg) 70% center/cover no-repeat,var(--navy);color:#fff;padding:90px 0;min-height:540px;display:flex;align-items:center}
@@ -62,17 +68,12 @@ footer h4{color:#fff;margin:0 0 8px}footer p{margin:4px 0}
 <a class="btn pk" href="#shop">Order Your Cake →</a> <a class="btn ol" href="#shop">Explore Menu</a></div>
 </div></section>
 
-<section class="sec"><div class="w"><div class="eyebrow b">Our categories</div><h2>A Little Something for Every Craving</h2>
-<div class="g">
-<div class="c"><div class="t">🍰</div><h3>Cakes</h3><small>For every occasion</small></div>
-<div class="c"><div class="t">🧁</div><h3>Cupcakes</h3><small>Small treats, big joy</small></div>
-<div class="c"><div class="t">🥐</div><h3>Pastries</h3><small>Freshly baked daily</small></div>
-<div class="c"><div class="t">🥟</div><h3>Snacks</h3><small>Tasty bites, always</small></div>
-<div class="c"><div class="t">💍</div><h3>Wedding Cakes</h3><small>Elegance in every layer</small></div>
-<div class="c"><div class="t">🎁</div><h3>Packages</h3><small>More joy, less stress</small></div>
-</div></div></section>
+<section class="sec" id="offers" style="display:none;padding-bottom:0"><div class="w"><div class="eyebrow b">Special offers</div><div class="of" id="ogrid"></div></div></section>
 
-<section class="sec alt" id="shop"><div class="w"><div class="eyebrow b">Featured products</div><h2>Customer Favorites</h2>
+<section class="sec"><div class="w"><div class="eyebrow b">Our categories</div><h2>A Little Something for Every Craving</h2>
+<div class="g" id="cats"></div></div></section>
+
+<section class="sec alt" id="shop"><div class="w"><div class="eyebrow b">Featured products</div><h2>Customer Favorites</h2><div id="flt"></div>
 <div class="g" id="grid"></div></div></section>
 
 <section class="sec" id="occ"><div class="w"><h2>Perfect for Every Occasion</h2>
@@ -113,13 +114,26 @@ footer h4{color:#fff;margin:0 0 8px}footer p{margin:4px 0}
 <input id="ad" placeholder="Delivery address / event date &amp; notes">
 <button class="btn pk" style="width:100%" onclick="pay()">Pay with Mobile Money</button><div id="msg"></div></div></div>
 
+<script src="config.js"></script>
 <script>
-const P=[{id:'choc',n:'Chocolate Dream Cake',p:320,e:'🍫'},{id:'van',n:'Vanilla Bliss Cake',p:280,e:'🍰'},{id:'cup',n:'Assorted Cupcakes (6pcs)',p:120,e:'🧁'},{id:'puff',n:'Puff Pastries (6pcs)',p:90,e:'🥐'},{id:'pie',n:'Meat Pie (6pcs)',p:80,e:'🥟'},{id:'plat',n:'Snack Platter',p:150,e:'🍤'}];
-let cart={};const $=i=>document.getElementById(i);
-$('grid').innerHTML=P.map(x=>`<div class="c"><div class="t">${x.e}</div><h3>${x.n}</h3><div class="st">★★★★★</div><div class="pr">GH₵ ${x.p}</div><button class="btn pk" onclick="add('${x.id}')">Add to cart</button></div>`).join('');
-function add(id){cart[id]=(cart[id]||0)+1;draw();openCart()}
+const CFG=window.CFG||{},live=!!CFG.url,$=i=>document.getElementById(i);let cart={},flt='',CI={};
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CATS=[['cakes','Cakes','For every occasion'],['cupcakes','Cupcakes','Small treats, big joy'],['pastries','Pastries','Freshly baked daily'],['snacks','Snacks','Tasty bites, always'],['wedding','Wedding Cakes','Elegance in every layer'],['packages','Packages','More joy, less stress']];
+let P=live?[]:[{id:'choc',n:'Chocolate Dream Cake',p:320,cat:'cakes',stock:true},{id:'van',n:'Vanilla Bliss Cake',p:280,cat:'cakes',stock:true},{id:'cup',n:'Assorted Cupcakes (6pcs)',p:120,cat:'cupcakes',stock:true},{id:'puff',n:'Puff Pastries (6pcs)',p:90,cat:'pastries',stock:true},{id:'pie',n:'Meat Pie (6pcs)',p:80,cat:'pastries',stock:true},{id:'plat',n:'Snack Platter',p:150,cat:'snacks',stock:false}];
+let OF=live?[]:[{title:'Festive Season Special',text:'10% off all celebration cakes this week',badge:'10% OFF'},{title:'Free delivery in Accra',text:'On orders above GH₵ 300',badge:'FREE DELIVERY'}];
+async function get(t,q){const r=await fetch(CFG.url+'/rest/v1/'+t+'?'+q,{headers:{apikey:CFG.key}});if(!r.ok)throw 0;return r.json()}
+async function load(){if(live){try{P=(await get('products','active=eq.true&order=created_at')).map(x=>({id:x.id,n:x.name,p:+x.price,img:x.image_url,cat:x.category,stock:x.in_stock}));OF=await get('offers','active=eq.true&order=created_at.desc');(await get('categories','select=*')).forEach(c=>CI[c.slug]=c.image_url)}catch(e){$('grid').innerHTML='<p>The menu could not load. Please refresh.</p>';return}}show()}
+function setF(c){flt=c;show();$('shop').scrollIntoView({behavior:'smooth'})}
+function show(){
+ $('cats').innerHTML=CATS.map(([s,n,d])=>`<div class="c cat" onclick="setF('${s}')"><div class="t"><img src="${E(CI[s]||'assets/cat/'+s+'.jpg')}" alt="${n}" onerror="this.remove()"></div><h3>${n}</h3><small>${d}</small></div>`).join('');
+ $('flt').innerHTML=flt?`Showing ${E(CATS.find(c=>c[0]==flt)[1])} · <a href="#shop" onclick="setF('');return false">Show all</a>`:'';
+ $('grid').innerHTML=P.filter(x=>!flt||x.cat==flt).map(x=>`<div class="c${x.stock?'':' so'}"><div class="t">${x.img?`<img src="${E(x.img)}" alt="${E(x.n)}" loading="lazy">`:''}</div><h3>${E(x.n)}</h3><div class="st">★★★★★</div><div class="pr">GH₵ ${x.p}</div><button class="btn pk" ${x.stock?`onclick="add('${E(x.id)}')"`:'disabled'}>${x.stock?'Add to cart':'Sold out'}</button></div>`).join('')||'<p>Nothing here yet, check back soon.</p>';
+ $('offers').style.display=OF.length?'':'none';
+ $('ogrid').innerHTML=OF.map(o=>`<a class="ot" href="${E(o.link||'#shop')}" style="${o.image_url?`background-image:linear-gradient(90deg,#0a0e3acc,#0a0e3a40),url('${E(o.image_url)}')`:''}">${o.badge?`<b>${E(o.badge)}</b>`:''}<h3>${E(o.title)}</h3><p>${E(o.text)}</p></a>`).join('')}
+load();
+function add(id){const q=P.find(z=>z.id==id);if(!q||!q.stock)return;cart[id]=(cart[id]||0)+1;draw();openCart()}
 function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];draw()}
-function draw(){let t=0,n=0;$('lines').innerHTML=P.filter(x=>cart[x.id]).map(x=>{t+=x.p*cart[x.id];n+=cart[x.id];return`<div class="ln"><span>${x.e} ${x.n}</span><span><button onclick="chg('${x.id}',-1)">−</button> ${cart[x.id]} <button onclick="chg('${x.id}',1)">+</button></span></div>`}).join('')||'<p>Your cart is empty.</p>';$('tot').textContent='GH₵ '+t;$('cnt').textContent=n}
+function draw(){let t=0,n=0;$('lines').innerHTML=P.filter(x=>cart[x.id]).map(x=>{t+=x.p*cart[x.id];n+=cart[x.id];return`<div class="ln"><span>${E(x.n)}</span><span><button onclick="chg('${x.id}',-1)">−</button> ${cart[x.id]} <button onclick="chg('${x.id}',1)">+</button></span></div>`}).join('')||'<p>Your cart is empty.</p>';$('tot').textContent='GH₵ '+t;$('cnt').textContent=n}
 function openCart(){draw();$('dr').classList.add('on')}function closeCart(){$('dr').classList.remove('on')}
 async function pay(){
  const items=Object.entries(cart).map(([id,qty])=>({id,qty}));
