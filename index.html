@@ -36,6 +36,18 @@ nav .l{display:flex;gap:22px}nav a{color:#dfe3ff;text-decoration:none;font-size:
 .qs{display:flex;align-items:center;gap:10px}.qs button{width:30px;height:30px;border-radius:50%;border:1px solid #dcdff3;background:#fff;font-size:18px;cursor:pointer}.qs button:last-child{background:var(--navy);color:#fff;border:0}.qs button:disabled{opacity:.4;cursor:default}
 .add{width:100%;margin-top:auto;padding:12px 8px;line-height:1.2}.pc.so .pi img{opacity:.8}
 @media(max-width:800px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#cats{grid-template-columns:repeat(2,1fr)}.pc{padding:6px;border-radius:18px}.pb{padding:8px 4px 2px;gap:7px}.ph{flex-direction:column;align-items:flex-start;gap:4px}.ph h3{font-size:15px}.pp{font-size:13px}.pd,.qt small{display:none}.qt{padding:6px 8px;font-size:12px}.qs{gap:7px}.qs button{width:26px;height:26px}.add{font-size:12px;padding:10px 4px}.bd{font-size:9px;padding:4px 8px;top:6px;left:6px}.ch{font-size:12px;padding:5px 10px}}
+.bn-d{display:block;border-radius:22px}.bn-d img,.hw-d{display:block;width:100%;height:auto}.bn-m,.hw-m{display:none}
+.hw-d{-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.bn-m{position:relative;border-radius:22px;overflow:hidden;padding:26px 20px 215px;color:#fff;background:#2a1359 url(assets/banner-cake.jpg) center bottom/100% auto no-repeat}
+.bn-m::after{content:"";position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(180deg,#2a1359 0%,rgba(42,19,89,0) 38%);pointer-events:none}.bn-m>*{position:relative;z-index:1}
+.bn-m h2{margin:8px 0;font-size:25px;line-height:1.15}.bn-m p{margin:0 0 16px;color:#d6daff;font-size:14px}
+.hw>div{position:relative;border:1px solid;border-radius:16px;padding:14px}.hw>div::before{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.hw>div:nth-child(1){background:#fff0f6;border-color:#f8bcd6}.hw>div:nth-child(1)::before{content:"STEP 01";background:#ffd6e8;color:var(--pink)}
+.hw>div:nth-child(2){background:#f3eeff;border-color:#cdbcf6}.hw>div:nth-child(2)::before{content:"02";background:var(--vio);color:#fff}
+.hw>div:nth-child(3){background:#e9fbff;border-color:#a6eaf5}.hw>div:nth-child(3)::before{content:"03";background:var(--cyan);color:var(--navy)}
+.hw>div:nth-child(4){background:#fff0f6;border-color:#f8bcd6}.hw>div:nth-child(4)::before{content:"04";background:var(--pink);color:#fff}
+.hw>div i{position:absolute;top:12px;right:12px;width:34px;height:34px;font-size:15px}
+@media(max-width:720px){.bn-d,.hw-d{display:none}.bn-m,.hw-m{display:block}}
 .cartb{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;position:relative}
 .cartb b{position:absolute;top:-6px;right:-8px;background:var(--pink);font-size:11px;border-radius:9px;padding:1px 6px}
 .hero{position:relative;overflow:hidden;background:url(assets/hero.jpg) 70% center/cover no-repeat,var(--navy);color:#fff;padding:90px 0;min-height:540px;display:flex;align-items:center}.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,14,58,.88) 0%,rgba(10,14,58,.55) 42%,rgba(10,14,58,0) 70%)}.hero .w{position:relative;z-index:2}.hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center;z-index:0}
@@ -65,7 +77,7 @@ h1 span{background:linear-gradient(90deg,var(--cyan),var(--vio),var(--pink));-we
 footer{background:var(--navy);color:#c9cdf5;padding:34px 0 20px;font-size:13px}
 footer .w{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 footer h4{color:#fff;margin:0 0 8px}footer p{margin:4px 0}
-.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25d366;color:#fff;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;text-decoration:none;z-index:4}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25d366;color:#fff;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;text-decoration:none;z-index:4;box-shadow:0 8px 22px rgba(10,14,58,.45),0 0 0 4px #fff}
 .dr{position:fixed;inset:0;background:#0008;display:none;justify-content:flex-end;z-index:9}.dr.on{display:flex}
 .pn{background:#fff;width:min(400px,100%);height:100%;padding:20px;overflow:auto}
 .pn input,.pn select{width:100%;padding:11px;margin:5px 0 10px;border:1px solid #d5d8f0;border-radius:10px;font-size:14px}
@@ -103,26 +115,26 @@ footer h4{color:#fff;margin:0 0 8px}footer p{margin:4px 0}
 <div class="c"><div class="t">🍼</div><h3>Baby Shower</h3><small>Welcome little joy</small></div>
 </div></div></section>
 
-<section class="sec"><div class="w"><div class="ban"><div><div class="eyebrow" style="color:#b7bdf0">Build your celebration</div>
-<h2>Custom Cakes. Endless Possibilities.</h2><p style="max-width:460px;color:#d6daff">From classic designs to out-of-this-world creations, we bring your vision to life.</p>
-<a class="btn pk" data-wa="?text=Hi%20CatherineCakes%2C%20I%27d%20like%20a%20custom%20cake" href="https://wa.me/233241234567?text=Hi%20CatherineCakes%2C%20I%27d%20like%20a%20custom%20cake">Start Your Order →</a></div><div style="font-size:90px">🎂✨</div></div></div></section>
+<section class="sec"><div class="w"><div class="bn"><a class="bn-d" data-wa="?text=Hi%20CatherineCakes%2C%20I%27d%20like%20a%20custom%20cake" href="https://wa.me/233241234567?text=Hi%20CatherineCakes%2C%20I%27d%20like%20a%20custom%20cake" aria-label="Start your custom cake order on WhatsApp"><img src="assets/banner.jpg" alt="Custom Cakes. Endless Possibilities. From classic designs to out-of-this-world creations, we bring your vision to life. Start your order." width="1600" height="435" loading="lazy"></a>
+<div class="bn-m"><div class="eyebrow" style="color:#7fe7f7">Build your celebration ✨</div><h2>Custom Cakes. Endless Possibilities.</h2><p>From classic designs to out-of-this-world creations, we bring your vision to life.</p><a class="btn pk" data-wa="?text=Hi%20CatherineCakes%2C%20I%27d%20like%20a%20custom%20cake" href="https://wa.me/233241234567?text=Hi%20CatherineCakes%2C%20I%27d%20like%20a%20custom%20cake">Start Your Order →</a></div></div></div></section>
 
 <section class="sec alt"><div class="w"><div class="eyebrow b">Real reviews</div><h2>What Our Customers Say</h2><div class="rv">
 <div class="c"><div class="st">★★★★★</div><p>“The cake was absolutely beautiful and delicious! Everyone at the party loved it.”</p><b>Ama Serwaa</b> · Birthday</div>
 <div class="c"><div class="st">★★★★★</div><p>“Professional, friendly and on time. The cake was beyond our expectations.”</p><b>Kofi Mensah</b> · Wedding</div>
 <div class="c"><div class="st">★★★★★</div><p>“Fresh, tasty and beautifully packaged. Their snacks are the best I’ve had in Accra!”</p><b>Nana Ama</b> · Corporate</div></div></div></section>
 
-<section class="sec" id="how"><div class="w"><div class="eyebrow b">How it works</div><h2>Simple Steps to Sweet Moments</h2><div class="hw">
+<section class="sec" id="how"><div class="w"><img class="hw-d" src="assets/how-it-works.jpg" alt="How it works. Step 1, Choose: pick your favorites. Step 2, Customize: add your personal touch. Step 3, Pay with MoMo: approve the prompt on your phone. Step 4, Celebrate: we bake, package and deliver." width="1800" height="361" loading="lazy">
+<div class="hw-m"><div class="eyebrow b">How it works ✨</div><h2>Simple Steps to Sweet Moments</h2><div class="hw">
 <div><i style="background:var(--pink)">🛒</i><b>1. Choose</b>Pick your favorites</div>
 <div><i style="background:var(--vio)">✎</i><b>2. Customize</b>Add your personal touch</div>
 <div><i style="background:var(--cyan)">✓</i><b>3. Pay with MoMo</b>Approve the prompt on your phone</div>
-<div><i style="background:var(--pink)">♥</i><b>4. Celebrate</b>We bake, package and deliver</div></div></div></section>
+<div><i style="background:var(--pink)">♥</i><b>4. Celebrate</b>We bake, package and deliver</div></div></div></div></section>
 
 <footer id="contact"><div class="w"><div><a class="logo" href="#"><img class="lg ft" src="assets/logo.png" alt="CatherineCakes"></a><p>Cakes • Pastries • Snacks</p></div>
 <div><h4>Contact Us</h4><p><a id="s-phone" href="tel:+233241234567" style="color:inherit">+233 24 123 4567</a></p><p><a id="s-email" href="mailto:hello@catherinecakes.com" style="color:inherit">hello@catherinecakes.com</a></p><p>Accra, Ghana</p></div>
 <div><h4>Opening Hours</h4><p>Mon – Sat: 8:00 AM – 8:00 PM</p><p>Sun: 9:00 AM – 5:00 PM</p></div></div>
 <div class="w" style="display:block;margin-top:18px">© 2026 CatherineCakes. All rights reserved.</div></footer>
-<a class="wa" data-wa="" href="https://wa.me/233241234567" aria-label="WhatsApp">💬</a>
+<a class="wa" data-wa="" href="https://wa.me/233241234567" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="32" height="32" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 
 <div class="dr" id="dr"><div class="pn"><div style="display:flex;justify-content:space-between"><h2 style="margin:0">Your Cart</h2><button onclick="closeCart()" style="border:0;background:none;font-size:22px;cursor:pointer">✕</button></div>
 <div id="lines"></div><p><b>Total: <span id="tot">GH₵0</span></b></p>
