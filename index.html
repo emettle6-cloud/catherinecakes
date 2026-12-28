@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CatherineCakes – Cakes, Pastries &amp; Snacks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a0e3a;--navy2:#1a1060;--pink:#ff2d8a;--cyan:#16d9f0;--vio:#8b5cf6;--ink:#141a3a;--mut:#6b7194;--bg:#f6f7ff;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:90px}*{box-sizing:border-box}
+body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+.w{max-width:1100px;margin:auto;padding:0 20px}
+header{background:var(--navy);position:sticky;top:0;z-index:5}
+nav{display:flex;align-items:center;justify-content:space-between;height:84px;gap:12px}
+.logo{font-family:"Baloo 2","Nunito",system-ui,sans-serif;font-size:22px;font-weight:800;background:linear-gradient(90deg,var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+nav .l{display:flex;gap:22px}nav a{color:#dfe3ff;text-decoration:none;font-size:14px}
+.lg{height:68px;width:auto;display:block}.lg.ft{height:84px}
+.t{overflow:hidden}.t img{width:100%;height:100%;object-fit:cover;display:block}
+.cat{cursor:pointer}.cat .t{height:110px}.c.so{opacity:.65}.btn[disabled]{background:#9aa;cursor:not-allowed}
+#flt{margin:-8px 0 14px;font-size:14px}#flt a{color:var(--pink);font-weight:700}
+.of{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:10px}
+.ot{display:block;border-radius:16px;color:#fff;padding:22px;text-decoration:none;background:linear-gradient(120deg,var(--navy2),var(--pink));background-size:cover;background-position:center}
+.ot b{background:var(--cyan);color:var(--navy);border-radius:99px;padding:3px 10px;font-size:12px}.ot h3{margin:10px 0 4px;font-size:20px}.ot p{margin:0;opacity:.9;font-size:14px}
+#grid{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
+.pc{background:#fff;border-radius:24px;padding:10px;box-shadow:0 6px 22px #1a106018;display:flex;flex-direction:column}
+.pi{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#ffe3f1,#e3e6ff)}
+.pi img{width:100%;height:100%;object-fit:cover;display:block}
+.bd{position:absolute;top:10px;left:10px;font-size:11px;font-weight:800;letter-spacing:.08em;padding:5px 11px;border-radius:99px}
+.bd.ok{background:#e4f8ec;color:#0b7a3b}.bd.no{background:#fff;color:#a3222b}
+.pb{padding:12px 6px 4px;display:flex;flex-direction:column;gap:9px;flex:1}
+.ph{display:flex;justify-content:space-between;gap:8px;align-items:center}.ph h3{margin:0;font-size:18px;line-height:1.15}
+.pp{background:var(--navy);color:#fff;font-family:"Baloo 2",sans-serif;font-weight:800;border-radius:99px;padding:4px 12px;white-space:nowrap;font-size:14px}
+.pd{margin:0;color:var(--mut);font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fl{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.ch{flex:none;border:1px solid #dcdff3;background:#fff;border-radius:99px;padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink);font-family:inherit;line-height:1.1}
+.ch small{display:block;color:#a3222b;font-weight:600;font-size:10px}.ch.on{background:#ffe3f1;border-color:var(--pink);color:#b0125e}.ch:disabled{background:#f3f3f6;color:var(--mut);cursor:not-allowed}
+.qt{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #e3e5f5;border-radius:14px;padding:8px 10px;font-size:13px}.qt small{display:block;color:var(--mut);font-size:11px}
+.qs{display:flex;align-items:center;gap:10px}.qs button{width:30px;height:30px;border-radius:50%;border:1px solid #dcdff3;background:#fff;font-size:18px;cursor:pointer}.qs button:last-child{background:var(--navy);color:#fff;border:0}.qs button:disabled{opacity:.4;cursor:default}
+.add{width:100%;margin-top:auto;padding:12px 8px;line-height:1.2}.pc.so .pi img{opacity:.8}
+@media(max-width:800px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#cats,#occs{grid-template-columns:repeat(2,1fr)}#occs{gap:10px}.occ h3{font-size:15px}.pc{padding:6px;border-radius:18px}.pb{padding:8px 4px 2px;gap:7px}.ph{flex-direction:column;align-items:flex-start;gap:4px}.ph h3{font-size:15px}.pp{font-size:13px}.pd,.qt small{display:none}.qt{padding:6px 8px;font-size:12px}.qs{gap:7px}.qs button{width:26px;height:26px}.add{font-size:12px;padding:10px 4px}.bd{font-size:9px;padding:4px 8px;top:6px;left:6px}.ch{font-size:12px;padding:5px 10px}}
+.bn-d{display:block;border-radius:22px}.bn-d img,.hw-d{display:block;width:100%;height:auto}.bn-m,.hw-m{display:none}
+.hw-d{-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.bn-m{position:relative;border-radius:22px;overflow:hidden;padding:26px 20px 215px;color:#fff;background:#2a1359 url(assets/banner-cake.jpg) center bottom/100% auto no-repeat}
+.bn-m::after{content:"";position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(180deg,#2a1359 0%,rgba(42,19,89,0) 38%);pointer-events:none}.bn-m>*{position:relative;z-index:1}
+.bn-m h2{margin:8px 0;font-size:25px;line-height:1.15}.bn-m p{margin:0 0 16px;color:#d6daff;font-size:14px}
+.hw>div{position:relative;border:1px solid;border-radius:16px;padding:14px}.hw>div::before{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.hw>div:nth-child(1){background:#fff0f6;border-color:#f8bcd6}.hw>div:nth-child(1)::before{content:"STEP 01";background:#ffd6e8;color:var(--pink)}
+.hw>div:nth-child(2){background:#f3eeff;border-color:#cdbcf6}.hw>div:nth-child(2)::before{content:"02";background:var(--vio);color:#fff}
+.hw>div:nth-child(3){background:#e9fbff;border-color:#a6eaf5}.hw>div:nth-child(3)::before{content:"03";background:var(--cyan);color:var(--navy)}
+.hw>div:nth-child(4){background:#fff0f6;border-color:#f8bcd6}.hw>div:nth-child(4)::before{content:"04";background:var(--pink);color:#fff}
+.hw>div i{position:absolute;top:12px;right:12px;width:34px;height:34px;font-size:15px}
+@media(max-width:720px){.bn-d,.hw-d{display:none}.bn-m,.hw-m{display:block}}
+#occs{grid-template-columns:repeat(3,1fr);gap:18px}.occ{cursor:default}.occ .t{height:auto;aspect-ratio:4/3;font-size:0}.occ h3{font-size:18px}
+.cartb{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;position:relative}
+.cartb b{position:absolute;top:-6px;right:-8px;background:var(--pink);font-size:11px;border-radius:9px;padding:1px 6px}
+.hero{position:relative;overflow:hidden;background:url(assets/hero.jpg) 70% center/cover no-repeat,var(--navy);color:#fff;padding:90px 0;min-height:540px;display:flex;align-items:center}.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,14,58,.88) 0%,rgba(10,14,58,.55) 42%,rgba(10,14,58,0) 70%)}.hero .w{position:relative;z-index:2}.hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center;z-index:0}
+.hero .w{width:100%}.hero .w>div{max-width:520px}
+.eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+.hero .eyebrow{color:#b7bdf0}
+h1,h2,h3,.btn,.pr{font-family:"Baloo 2","Nunito",system-ui,sans-serif}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:12px 0}
+h1 span{background:linear-gradient(90deg,var(--cyan),var(--vio),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#d6daff;max-width:440px;line-height:1.5}
+.btn{display:inline-block;border:0;border-radius:99px;padding:12px 22px;font-weight:700;cursor:pointer;text-decoration:none;font-size:14px}
+.pk{background:var(--pink);color:#fff}.ol{border:2px solid #fff;color:#fff;background:none}
+.sec{padding:44px 0}.sec.alt{background:#fff}
+.eyebrow.b{color:var(--vio)}h2{margin:6px 0 20px;font-size:26px}
+.g{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.c{background:var(--card);border-radius:14px;padding:12px;text-align:center;box-shadow:0 4px 16px #1a106018}
+.t{height:90px;border-radius:10px;display:grid;place-items:center;font-size:46px;background:linear-gradient(135deg,#ffe3f1,#e3e6ff);margin-bottom:8px}
+.c small{color:var(--mut);display:block;font-size:12px}.c h3{font-size:14px;margin:4px 0}
+.pr{color:var(--pink);font-weight:800;margin:6px 0}
+.c .btn{width:100%;padding:9px;font-size:13px}
+.ban{background:linear-gradient(120deg,var(--navy2),#3a1fa8);color:#fff;border-radius:18px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.ban h2{margin:8px 0}.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rv .c{text-align:left;font-size:14px}.st{color:#f5b301}
+.hw{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.hw div{font-size:14px;color:var(--mut)}.hw b{display:block;color:var(--ink);margin:6px 0 2px}
+.hw i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-style:normal;color:#fff;font-size:20px}
+footer{background:var(--navy);color:#c9cdf5;padding:34px 0 20px;font-size:13px}
+footer .w{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+footer h4{color:#fff;margin:0 0 8px}footer p{margin:4px 0}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25d366;color:#fff;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;text-decoration:none;z-index:4;box-shadow:0 8px 22px rgba(10,14,58,.45),0 0 0 4px #fff}
+.dr{position:fixed;inset:0;background:#0008;display:none;justify-content:flex-end;z-index:9}.dr.on{display:flex}
+.pn{background:#fff;width:min(400px,100%);height:100%;padding:20px;overflow:auto}
+.pn input,.pn select{width:100%;padding:11px;margin:5px 0 10px;border:1px solid #d5d8f0;border-radius:10px;font-size:14px}
+.ln{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #eee;font-size:14px}
+.ln button{border:1px solid #ccd;background:#fff;border-radius:6px;width:24px;cursor:pointer}
+#msg{font-size:13px;margin:10px 0;color:var(--vio);font-weight:600}
+@media(max-width:800px){.hero{background-position:78% center;padding:60px 0;min-height:480px}.hero::after{background:linear-gradient(180deg,rgba(10,14,58,.82),rgba(10,14,58,.55))}.hvid{object-position:78% center}.lg{height:56px}nav{height:72px}.g{grid-template-columns:repeat(3,1fr)}.rv,footer .w{grid-template-columns:1fr}.hw{grid-template-columns:1fr 1fr}nav .l{display:none}}
+</style></head><body>
+<header><div class="w"><nav><a class="logo" href="#"><img class="lg" src="assets/logo.png" alt="CatherineCakes"></a>
+<div class="l"><a href="#shop">Shop</a><a href="#occ">Occasions</a><a href="#how">How it works</a><a href="#contact">Contact</a></div>
+<button class="cartb" onclick="openCart()" aria-label="Cart">🛒<b id="cnt">0</b></button></nav></div></header>
+
+<section class="hero" id="hero"><div class="w"><div>
+<div class="eyebrow">Premium cakes, pastries &amp; snacks</div>
+<h1>Make Every Celebration Out of <span>This World</span></h1>
+<p>Delicious cakes, pastries and snacks for birthdays, weddings, engagements, parties and everyday cravings. Pay easily with Mobile Money.</p>
+<a class="btn pk" href="#shop">Order Your Cake →</a> <a class="btn ol" href="#shop">Explore Menu</a></div>
+</div></section>
+
+<section class="sec" id="offers" style="display:none;padding-bottom:0"><div class="w"><div class="eyebrow b">Special offers</div><div class="of" id="ogrid"></div></div></section>
+
+<section class="sec"><div class="w"><div class="eyebrow b">Our categories</div><h2>A Little Something for Every Craving</h2>
+<div class="g" id="cats"></div></div></section>
+
+<section class="sec alt" id="shop"><div class="w"><div class="eyebrow b">Featured products</div><h2>Customer Favorites</h2><div id="flt"></div>
+<div class="g" id="grid"></div></div></section>
+
+<section class="sec" id="occ"><div class="w"><h2>Perfect for Every Occasion</h2>
+<div class="g" id="occs"></div></div></section>
+
+<section class="sec"><div class="w"><div class="bn"><a class="bn-d" data-wa="?text=Hi%20CatherineCakes%2C%20I%27d%20like%20a%20custom%20cake" href="https://wa.me/233241234567?text=Hi%20CatherineCakes%2C%20I%27d%20like%20a%20custom%20cake" aria-label="Start your custom cake order on WhatsApp"><img src="assets/banner.jpg" alt="Custom Cakes. Endless Possibilities. From classic designs to out-of-this-world creations, we bring your vision to life. Start your order." width="1600" height="435" loading="lazy"></a>
+<div class="bn-m"><div class="eyebrow" style="color:#7fe7f7">Build your celebration ✨</div><h2>Custom Cakes. Endless Possibilities.</h2><p>From classic designs to out-of-this-world creations, we bring your vision to life.</p><a class="btn pk" data-wa="?text=Hi%20CatherineCakes%2C%20I%27d%20like%20a%20custom%20cake" href="https://wa.me/233241234567?text=Hi%20CatherineCakes%2C%20I%27d%20like%20a%20custom%20cake">Start Your Order →</a></div></div></div></section>
+
+<section class="sec alt"><div class="w"><div class="eyebrow b">Real reviews</div><h2>What Our Customers Say</h2><div class="rv">
+<div class="c"><div class="st">★★★★★</div><p>“The cake was absolutely beautiful and delicious! Everyone at the party loved it.”</p><b>Ama Serwaa</b> · Birthday</div>
+<div class="c"><div class="st">★★★★★</div><p>“Professional, friendly and on time. The cake was beyond our expectations.”</p><b>Kofi Mensah</b> · Wedding</div>
+<div class="c"><div class="st">★★★★★</div><p>“Fresh, tasty and beautifully packaged. Their snacks are the best I’ve had in Accra!”</p><b>Nana Ama</b> · Corporate</div></div></div></section>
+
+<section class="sec" id="how"><div class="w"><img class="hw-d" src="assets/how-it-works.jpg" alt="How it works. Step 1, Choose: pick your favorites. Step 2, Customize: add your personal touch. Step 3, Pay with MoMo: approve the prompt on your phone. Step 4, Celebrate: we bake, package and deliver." width="1800" height="361" loading="lazy">
+<div class="hw-m"><div class="eyebrow b">How it works ✨</div><h2>Simple Steps to Sweet Moments</h2><div class="hw">
+<div><i style="background:var(--pink)">🛒</i><b>1. Choose</b>Pick your favorites</div>
+<div><i style="background:var(--vio)">✎</i><b>2. Customize</b>Add your personal touch</div>
+<div><i style="background:var(--cyan)">✓</i><b>3. Pay with MoMo</b>Approve the prompt on your phone</div>
+<div><i style="background:var(--pink)">♥</i><b>4. Celebrate</b>We bake, package and deliver</div></div></div></div></section>
+
+<footer id="contact"><div class="w"><div><a class="logo" href="#"><img class="lg ft" src="assets/logo.png" alt="CatherineCakes"></a><p>Cakes • Pastries • Snacks</p></div>
+<div><h4>Contact Us</h4><p><a id="s-phone" href="tel:+233241234567" style="color:inherit">+233 24 123 4567</a></p><p><a id="s-email" href="mailto:hello@catherinecakes.com" style="color:inherit">hello@catherinecakes.com</a></p><p>Accra, Ghana</p></div>
+<div><h4>Opening Hours</h4><p>Mon – Sat: 8:00 AM – 8:00 PM</p><p>Sun: 9:00 AM – 5:00 PM</p></div></div>
+<div class="w" style="display:block;margin-top:18px">© 2026 CatherineCakes. All rights reserved.</div></footer>
+<a class="wa" data-wa="" href="https://wa.me/233241234567" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="32" height="32" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+
+<div class="dr" id="dr"><div class="pn"><div style="display:flex;justify-content:space-between"><h2 style="margin:0">Your Cart</h2><button onclick="closeCart()" style="border:0;background:none;font-size:22px;cursor:pointer">✕</button></div>
+<div id="lines"></div><p><b>Total: <span id="tot">GH₵0</span></b></p>
+<input id="nm" placeholder="Full name"><input id="ph" placeholder="Mobile Money number (e.g. 0241234567)" inputmode="tel">
+<select id="nw"><option value="mtn">MTN MoMo</option><option value="telecel">Telecel Cash</option><option value="airteltigo">AirtelTigo Money</option></select>
+<input id="ad" placeholder="Delivery address / event date &amp; notes">
+<button class="btn pk" style="width:100%" onclick="pay()">Pay with Mobile Money</button><div id="msg"></div></div></div>
+
+<script src="config.js"></script>
+<script>
+const CFG=window.CFG||{},live=!!CFG.url,$=i=>document.getElementById(i);let cart=[],flt='',CI={},S={};
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CATS=[['cakes','Cakes','For every occasion'],['cupcakes','Cupcakes','Small treats, big joy'],['pastries','Pastries','Freshly baked daily'],['snacks','Snacks','Tasty bites, always'],['wedding','Wedding Cakes','Elegance in every layer'],['packages','Packages','More joy, less stress']];
+const OCC=[['birthday','Birthday','Make it memorable'],['wedding','Wedding','A sweet beginning'],['engagement','Engagement','Seal the moment'],['corporate','Corporate','Impress & delight'],['graduation','Graduation','Celebrate success'],['baby-shower','Baby Shower','Welcome little joy']];
+let P=live?null:[{id:'choc',n:'Chocolate Dream Cake',p:320,cat:'cakes',stock:true,d:'Rich, moist chocolate layers with silky ganache.',fl:['Chocolate','Vanilla','Red Velvet','Lemon'],so:['Lemon']},{id:'van',n:'Vanilla Bliss Cake',p:280,cat:'cakes',stock:true,d:'Soft vanilla sponge with smooth buttercream.',fl:[],so:[]},{id:'cup',n:'Assorted Cupcakes (6pcs)',p:120,cat:'cupcakes',stock:true,d:'Six frosted cupcakes in mixed flavours.',fl:['Vanilla','Strawberry'],so:[]},{id:'puff',n:'Puff Pastries (6pcs)',p:90,cat:'pastries',stock:true,d:'Flaky, buttery and baked fresh.',fl:[],so:[]},{id:'pie',n:'Meat Pie (6pcs)',p:80,cat:'pastries',stock:true,d:'Golden pies packed with seasoned filling.',fl:[],so:[]},{id:'plat',n:'Snack Platter',p:150,cat:'snacks',stock:false,d:'Pies, samosas and spring rolls for sharing.',fl:[],so:[]}];
+let OF=live?[]:[{title:'Festive Season Special',text:'10% off all celebration cakes this week',badge:'10% OFF'},{title:'Free delivery in Accra',text:'On orders above GH₵ 300',badge:'FREE DELIVERY'}];
+async function get(t,q){const r=await fetch(CFG.url+'/rest/v1/'+t+'?'+q,{headers:{apikey:CFG.key}});if(!r.ok)throw r.status;return r.json()}
+async function load(){show();if(!live)return;
+ if(/YOUR-/.test(CFG.url+CFG.key)){$('grid').innerHTML='<p>Site settings (config.js) are not filled in yet.</p>';return}
+ try{(await get('settings','select=*')).forEach(r=>S[r.key]=r.value);applyS()}catch(e){}
+ try{P=(await get('products','active=eq.true&order=created_at')).map(x=>({id:x.id,n:x.name,p:+x.price,img:x.image_url,cat:x.category,stock:x.in_stock,d:x.description,fl:x.flavours||[],so:x.sold_out_flavours||[]}))}catch(e){$('grid').innerHTML='<p>The menu could not load (error '+e+'). Please refresh.<br><small>Connecting to: '+E(CFG.url)+'</small></p>';return}
+ try{OF=await get('offers','active=eq.true&order=created_at.desc')}catch(e){}
+ try{(await get('categories','select=*')).forEach(c=>CI[c.slug]=c.image_url)}catch(e){}
+ show()}
+function setF(c){flt=c;show();$('shop').scrollIntoView({behavior:'smooth'})}
+function show(){
+ $('cats').innerHTML=CATS.map(([s,n,d])=>`<div class="c cat" onclick="setF('${s}')"><div class="t"><img src="${E(CI[s]||'assets/cat/'+s+'.jpg')}" alt="${n}" onerror="this.remove()"></div><h3>${n}</h3><small>${d}</small></div>`).join('');
+ $('occs').innerHTML=OCC.map(([s,n,d])=>`<div class="c occ"><div class="t"><img src="${E(CI['occ-'+s]||'assets/occ/'+s+'.jpg')}" alt="${n}" loading="lazy" onerror="this.remove()"></div><h3>${n}</h3><small>${d}</small></div>`).join('');
+ $('flt').innerHTML=flt?`Showing ${E(CATS.find(c=>c[0]==flt)[1])} · <a href="#shop" onclick="setF('');return false">Show all</a>`:'';
+ if(!P){$('grid').innerHTML='<p>Loading menu…</p>'}else $('grid').innerHTML=P.filter(x=>!flt||x.cat==flt).map(tile).join('')||'<p>Nothing here yet, check back soon.</p>';
+ $('offers').style.display=OF.length?'':'none';
+ $('ogrid').innerHTML=OF.map(o=>`<a class="ot" href="${E(o.link||'#shop')}" style="${o.image_url?`background-image:linear-gradient(90deg,#0a0e3acc,#0a0e3a40),url('${E(o.image_url)}')`:''}">${o.badge?`<b>${E(o.badge)}</b>`:''}<h3>${E(o.title)}</h3><p>${E(o.text)}</p></a>`).join('')}
+const SEL={},fls=x=>x.fl.map(n=>({n,ok:!x.so.includes(n)})),gone=x=>!x.stock||(x.fl.length>0&&fls(x).every(f=>!f.ok));
+function st(x){let s=SEL[x.id];if(!s){const f=fls(x).find(f=>f.ok);s=SEL[x.id]={f:f?f.n:'',q:1}}return s}
+function tile(x){const s=st(x),so=gone(x),i=E(x.id);return`<div class="pc${so?' so':''}" id="t-${i}"><div class="pi">${x.img?`<img src="${E(x.img)}" alt="${E(x.n)}" loading="lazy">`:''}<span class="bd ${so?'no':'ok'}">${so?'SOLD OUT':'✓ AVAILABLE TODAY'}</span></div><div class="pb"><div class="ph"><h3>${E(x.n)}</h3><span class="pp">GH₵${x.p}</span></div>${x.d?`<p class="pd">${E(x.d)}</p>`:''}${x.fl.length?`<div class="fl">${fls(x).map((f,k)=>`<button class="ch${f.n==s.f?' on':''}" ${f.ok?'':'disabled'} onclick="pick('${i}',${k})">${E(f.n)}${f.ok?'':'<small>Sold out</small>'}</button>`).join('')}</div>`:''}<div class="qt"><div><b>How many?</b><small>Add them together in one step.</small></div><div class="qs"><button ${s.q<2?'disabled':''} onclick="qty('${i}',-1)">−</button><b>${s.q}</b><button onclick="qty('${i}',1)">+</button></div></div><button class="btn pk add" ${so?'disabled':''} onclick="add('${i}')">${so?'Sold out':`Add to cart · ${s.q} · GH₵${x.p*s.q}`}</button></div></div>`}
+const rt=id=>{const x=P.find(z=>z.id==id);$('t-'+id).outerHTML=tile(x)};
+function pick(id,k){const x=P.find(z=>z.id==id);st(x).f=x.fl[k];rt(id)}
+function qty(id,d){const x=P.find(z=>z.id==id),s=st(x);s.q=Math.max(1,Math.min(20,s.q+d));rt(id)}
+function add(id){const x=P.find(z=>z.id==id);if(!x||gone(x))return;const s=st(x);if(x.fl.length&&!fls(x).some(f=>f.n==s.f&&f.ok))return;const c=cart.find(c=>c.id==id&&c.fl==s.f);if(c)c.q+=s.q;else cart.push({id,fl:s.f,q:s.q});s.q=1;rt(id);draw();openCart()}
+function chg(i,d){cart[i].q+=d;if(cart[i].q<1)cart.splice(i,1);draw()}
+function draw(){let t=0,n=0;$('lines').innerHTML=cart.map((c,i)=>{const x=P.find(z=>z.id==c.id);if(!x)return'';t+=x.p*c.q;n+=c.q;return`<div class="ln"><span>${E(x.n)}${c.fl?` <small>(${E(c.fl)})</small>`:''}</span><span><button onclick="chg(${i},-1)">−</button> ${c.q} <button onclick="chg(${i},1)">+</button></span></div>`}).join('')||'<p>Your cart is empty.</p>';$('tot').textContent='GH₵ '+t;$('cnt').textContent=n}
+const dg=n=>{n=String(n).replace(/[^\d+]/g,'');return n[0]=='0'?'+233'+n.slice(1):n};
+function applyS(){
+ if(S.phone){$('s-phone').textContent=S.phone;$('s-phone').href='tel:'+dg(S.phone)}
+ if(S.email){$('s-email').textContent=S.email;$('s-email').href='mailto:'+S.email}
+ if(S.wa)document.querySelectorAll('[data-wa]').forEach(a=>a.href='https://wa.me/'+S.wa.replace(/\D/g,'')+a.dataset.wa);
+ if(S.hero_url){const h=$('hero');h.querySelectorAll('.hvid').forEach(v=>v.remove());
+  if(S.hero_type=='video'){const v=document.createElement('video');v.className='hvid';v.src=S.hero_url;v.poster='assets/hero.jpg';v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='metadata';h.prepend(v);v.play().catch(()=>{})}
+  else h.style.backgroundImage="url('"+S.hero_url.replace(/'/g,'%27')+"')"}}
+function openCart(){draw();$('dr').classList.add('on')}function closeCart(){$('dr').classList.remove('on')}
+async function pay(){
+ const items=cart.map(c=>({id:c.id,flavour:c.fl,qty:c.q}));
+ if(!items.length)return $('msg').textContent='Add something to your cart first.';
+ if(!$('nm').value||$('ph').value.length<10)return $('msg').textContent='Enter your name and a valid MoMo number.';
+ $('msg').textContent='Sending payment prompt…';
+ try{
+  const r=await fetch('/api/charge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('nm').value,phone:$('ph').value,network:$('nw').value,address:$('ad').value,items})});
+  const d=await r.json();if(!r.ok){$('msg').textContent=d.error||'Something went wrong. Please try again.';return}
+  $('msg').textContent=d.message||'Check your phone and approve the prompt (enter your MoMo PIN).';
+  const ref=d.reference;let k=0;const iv=setInterval(async()=>{k++;try{const s=await(await fetch('/api/charge?ref='+ref)).json();
+   if(s.status==='paid'){clearInterval(iv);cart=[];draw();$('msg').textContent='✅ Payment received! We’ll contact you shortly.'}
+   if(s.status==='failed'||k>40){clearInterval(iv);if(s.status!=='paid')$('msg').textContent='Payment not completed. Please try again.'}}catch(e){}},4000);
+ }catch(e){$('msg').textContent='Demo preview: the payment prompt works once the site is live on Vercel with Supabase and Paystack connected.'}
+}
+load();
+</script></body></html>
